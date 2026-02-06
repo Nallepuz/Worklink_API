@@ -1,0 +1,11 @@
+{
+  "id": 1,
+  "name": "Néstor",
+  "email": "nestor@worklink.com",
+  "password": 1234,
+  "phone": 123456789,
+  "created": "2025-11-09",
+  "updated": "2025-11-21",
+  "hoursBalance": 12.5,
+  "active": true
+}

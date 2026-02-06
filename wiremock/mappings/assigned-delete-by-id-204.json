@@ -1,0 +1,9 @@
+{
+  "request": {
+    "method": "DELETE",
+    "urlPathPattern": "/assigned/\\d+"
+  },
+  "response": {
+    "status": 204
+  }
+}

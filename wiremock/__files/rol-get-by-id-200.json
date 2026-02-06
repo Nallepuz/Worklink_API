@@ -1,0 +1,9 @@
+{
+  "id": 2,
+  "name": "Empleado",
+  "description": "trabajador con el rol asignado de Empleado",
+  "created": "2025-11-09",
+  "updated": "2025-11-21",
+  "accessLevel": 1,
+  "active": true
+}

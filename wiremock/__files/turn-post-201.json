@@ -1,0 +1,8 @@
+{
+  "name": "Tarde",
+  "description": "Turno de Tardes",
+  "workStart": "14:00:00",
+  "workEnd": "22:00:00",
+  "priceHour": 12.5,
+  "nights": false
+}

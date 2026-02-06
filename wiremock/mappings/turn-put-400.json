@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "PUT",
+    "urlPathPattern": "/turns/\\d+",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(!@.name)]" }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "turn-put-400.json"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": 1,
+  "comments": "Asignacion de Turno a Operario",
+  "date": "2025-05-30",
+  "created": "2025-01-01",
+  "turnCost": 12,
+  "confirmed": true,
+  "userId": 1,
+  "turnId": 3
+}

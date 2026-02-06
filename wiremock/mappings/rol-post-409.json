@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPath": "/rol",
+    "queryParameters": {
+      "forceError": {
+        "equalTo": "409"
+      }
+    }
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "rol-post-409.json"
+  }
+}

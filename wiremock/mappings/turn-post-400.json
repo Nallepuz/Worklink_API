@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPath": "/turns",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(!@.name)]" }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "turn-post-400.json"
+  }
+}

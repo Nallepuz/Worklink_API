@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPath": "/assigned",
+    "queryParameters": {
+      "forceError": {
+        "equalTo": "409"
+      }
+    }
+  },
+  "response": {
+    "status": 409,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "assigned-post-409.json"
+  }
+}

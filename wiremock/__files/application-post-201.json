@@ -1,0 +1,12 @@
+{
+  "type": "Embarazo",
+  "status": "Aprobada",
+  "created": "2025-12-01",
+  "hoursRequested": 8,
+  "fromTime": "06:00:00",
+  "toTime": "14:00:00",
+  "resolved": "2025-12-05",
+  "urgent": true,
+  "userId": 2,
+  "resolverId": 1
+}

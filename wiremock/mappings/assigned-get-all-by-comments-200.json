@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/assigned",
+    "queryParameters": {
+      "comments": {
+        "equalTo":  "Asignacion de Turno a Operario"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "assigned-get-all-by-comments-200.json"
+  }
+}

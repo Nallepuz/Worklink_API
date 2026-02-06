@@ -1,0 +1,18 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/application",
+    "queryParameters": {
+      "type": {
+        "equalTo": "Bolsa de Horas"
+      }
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "application-get-all-by-name-200.json"
+  }
+}

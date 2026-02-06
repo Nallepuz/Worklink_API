@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPath": "/assigned",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(!@.userId)]" }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "assigned-post-400.json"
+  }
+}

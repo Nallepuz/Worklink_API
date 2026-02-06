@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Dante",
+    "email": "Dante@worklink.com",
+    "password": 7777,
+    "phone": 666666666,
+    "hoursBalance": 2,
+    "active": true,
+    "rolId": 1
+  },
+  {
+    "name": "Vergil",
+    "email": "Vergil@worklink.com",
+    "password": 8888,
+    "phone": 888888888,
+    "hoursBalance": 2,
+    "active": true,
+    "rolId": 2
+  },
+  {
+    "name": "Nero",
+    "email": "Nero@worklink.com",
+    "password": 999,
+    "phone": 999999999,
+    "hoursBalance": 2,
+    "active": true,
+    "rolId": 2
+  }
+]

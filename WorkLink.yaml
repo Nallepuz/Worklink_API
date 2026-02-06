@@ -1,0 +1,1331 @@
+openapi: 3.0.1
+info:
+  title: WorkLink API
+  description: API Del la App de gestión WorkLink.
+  version: 1.0.0
+servers:
+  - url: 'https://www.WorkLink.com'
+paths:
+  /users:
+    get:
+      tags:
+        - Users
+      summary: Devuelve la lista de usuarios.
+      description: |
+        Devuelve una lista con todos los usuarios disponibles.
+        
+        Se permite filtrar usuarios por tres campos al mismo tiempo:
+          - **email**: Filtra por email
+          - **name**: Filtra por nombre
+          - **active**: Filtra por si está activo el usuario
+      parameters:
+        - name: email
+          in: query
+          description: Filtra por email el usuario
+          required: false
+          schema:
+            type: string
+        - name: name
+          in: query
+          description: Filtra por nombre del usuario
+          required: false
+          schema:
+            type: string
+        - name: active
+          in: query
+          description: Filtra en función de si el usuario está activado o no.
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/UserOutDto'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    post:
+      tags:
+        - Users
+      summary: Registrar un usuario
+      description: Registra un nuevo usuario a la lista de usuarios de la empresa
+      requestBody:
+        description: Los datos del nuevo usuario
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserInDto'
+      responses:
+        '201':
+          description: Usuario registrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conflict'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /users/{id}:
+    get:
+      tags:
+        - Users
+      summary: Devuelve un usuario con un id específico
+      description: Devuelve un usuario en especifico con un id único asignado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador del usuario
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Usuario encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserOutDto'
+        '404':
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    put:
+      tags:
+        - Users
+      summary: Modifica un usuario con un id específico
+      description: Modifica los parámetros de un usuario en especifico con un id único asignado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador del usuario
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Usuario actualizado correctamente
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserInDto'
+        '400':
+          description: Petición inválido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    delete:
+      tags:
+        - Users
+      summary: Elimina un usuario con un id específico
+      description: Elimina un usuario en especifico con un id único asignado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador del usuario
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: Usuario eliminado correctamente
+        '404':
+          description: Usuario no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+  /rol:
+    get:
+      tags:
+        - Roles
+      summary: Devuelve la lista de Roles.
+      description: |
+        Devuelve una lista con todos los Roles con los diferentes rangos de la empresa.
+
+        Se permite filtrar roles por tres campos al mismo tiempo:
+          - **name**: Filtra por name
+          - **accessLevel**: Filtra por accessLevel
+          - **active**: Filtra por si está activo el Rol
+      parameters:
+        - name: name
+          in: query
+          description: Filtra por el nombre del usuario
+          required: false
+          schema:
+            type: string
+        - name: accessLevel
+          in: query
+          description: Filtra por el nivel de acceso del Rol asignado
+          required: false
+          schema:
+            type: string
+        - name: active
+          in: query
+          description: Filtra en función de si el Rol sigue activado o no.
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: Ok
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RolOutDto'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    post:
+      tags:
+        - Roles
+      summary: Registrar un Rol
+      description: Registra un nuevo Rol a la lista de usuarios de la empresa
+      requestBody:
+        description: Los datos del nuevo Rol
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RolInDto'
+      responses:
+        '201':
+          description: Rol registrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rol'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conflict'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /rol/{id}:
+    get:
+      tags:
+        - Roles
+      summary: Devuelve un Rol con un id específico
+      description: Devuelve un Rol en especifico con un id único asignado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador del rol
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Rol encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolOutDto'
+        '404':
+          description: Rol no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    put:
+      tags:
+        - Roles
+      summary: Modifica un Rol con un id específico
+      description: Modifica los parámetros de un Rol en especifico con un id único asignado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador del rol
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Rol actualizado con éxito
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RolInDto'
+        '400':
+          description: Petición inválida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Rol no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    delete:
+      tags:
+        - Roles
+      summary: Elimina un Rol con un id específico
+      description: Elimina un Rol en especifico con un id único asignado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador del rol
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: Rol eliminado correctamente
+        '404':
+          description: Rol no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+  /turns:
+    get:
+      tags:
+        - Turnos
+      summary: Devuelve la lista de los turnos.
+      description: |
+        Devuelve una lista con todos los turnos disponibles.
+
+        Se permite filtrar turnos por tres campos al mismo tiempo:
+          - **name**: Filtra por nombre
+          - **priceHour**: Filtra por el precio/hora
+          - **nights**: Filtra por si se aplica el plus de noche
+      parameters:
+        - name: name
+          in: query
+          description: Filtra por el nombre del turno
+          required: false
+          schema:
+            type: string
+        - name: priceHour
+          in: query
+          description: Filtra por el precio/hora que se cobra en el turno
+          required: false
+          schema:
+            type: string
+        - name: nights
+          in: query
+          description: Filtra si se aplica el plus de noche en el turno
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/TurnOutDto'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    post:
+      tags:
+        - Turnos
+      summary: Registrar un turno
+      description: Registra un nuevo turno a la lista de turnos de la empresa
+      requestBody:
+        description: Los datos del nuevo turno
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TurnInDto'
+      responses:
+        '201':
+          description: Turno registrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TurnInDto'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conflict'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /turns/{id}:
+    get:
+      tags:
+        - Turnos
+      summary: Devuelve un Turno con un id específico
+      description: Devuelve un Turno en especifico con un id único asignado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador del turno
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Turno encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TurnOutDto'
+        '404':
+          description: Turno no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    put:
+      tags:
+        - Turnos
+      summary: Modifica un Turno con un id específico
+      description: Modifica los parámetros de un Turno en especifico con un id único asignado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador del turno
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Turno actualizado con éxito
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TurnInDto'
+        '400':
+          description: Petición inválida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Turno no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    delete:
+      tags:
+        - Turnos
+      summary: Elimina un Turno con un id específico
+      description: Elimina un Turno en especifico con un id único asignado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador del turno
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: Turno eliminado correctamente
+        '404':
+          description: Turno no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+  /application:
+    get:
+      tags:
+        - Solicitudes
+      summary: Devuelve la lista de las solicitudes.
+      description: |
+        Devuelve una lista con todos las solicitudes disponibles.
+
+        Se permite filtrar las solicitudes por tres campos al mismo tiempo:
+          - **type**: Filtra por tipo de solicitud
+          - **status**: Filtra por el estado de la solicitud
+          - **urgent**: Filtra por si es urgente la solicitud
+      parameters:
+        - name: type
+          in: query
+          description: Filtra por el tipo de la solicitud
+          required: false
+          schema:
+            type: string
+        - name: status
+          in: query
+          description: Filtra por el estado de la solicitud
+          required: false
+          schema:
+            type: string
+        - name: urgent
+          in: query
+          description: Filtra diferenciando en si la solicitud es urgente o no
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ApplicationOutDto'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    post:
+      tags:
+        - Solicitudes
+      summary: Registra una solicitud
+      description: Registra una nueva solicitud a la lista de solicitudes de la empresa
+      requestBody:
+        description: Los datos de la nueva solicitud
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplicationInDto'
+      responses:
+        '201':
+          description: Solicitud registrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationInDto'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conflict'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /application/{id}:
+    get:
+      tags:
+        - Solicitudes
+      summary: Devuelve una solicitud de permiso
+      description: Devuelve una solicitud de permiso con un id específico
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador de la solicitud de permiso
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Solicitud de permiso encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationOutDto'
+        '404':
+          description: Solicitud de permiso no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    put:
+      tags:
+        - Solicitudes
+      summary: Modifica una solicitud con un id específico
+      description: Modifica los parámetros de una solicitud en especifico con un id único asignado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador de la solicitud de permiso
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Solicitud actualizada con éxito
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplicationInDto'
+        '400':
+          description: Solicitud inválida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Solicitud de permiso no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    delete:
+      tags:
+        - Solicitudes
+      summary: Elimina una solicitud con un id específico
+      description: Elimina una solicitud en especifico con un id único asignado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador de la solicitud de permiso
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: Solicitud eliminada correctamente
+        '404':
+          description: Solicitud no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+  /assigned:
+    get:
+      tags:
+        - Asignaciones
+      summary: Devuelve la lista de las asignaciones de turnos.
+      description: |
+        Devuelve una lista con todas las asignaciones de turnos realizadas.
+
+        Se permite filtrar las solicitudes por tres campos al mismo tiempo:
+          - **comments**: Filtra por tipo de comentario de la asignación
+          - **turnCost**: Filtra por el coste del turno asignado
+          - **confirmed**: Filtra por si está confirmada la asignación
+      parameters:
+        - name: comments
+          in: query
+          description: Filtra por tipo de comentario de la asignación
+          required: false
+          schema:
+            type: string
+        - name: turnCost
+          in: query
+          description: Filtra por el coste del turno asignado
+          required: false
+          schema:
+            type: string
+        - name: confirmed
+          in: query
+          description: Filtra por si está confirmada la asignación del turno
+          required: false
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AssignedOutDto'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    post:
+      tags:
+        - Asignaciones
+      summary: Registra una Asignación de turno
+      description: Registra una nueva asignación a la lista de asignaciones de turno de la empresa
+      requestBody:
+        description: Los datos de la nueva asignación de turno
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignedInDto'
+      responses:
+        '201':
+          description: Asignación de turno registrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssignedInDto'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conflict'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+  /assigned/{id}:
+    get:
+      tags:
+        - Asignaciones
+      summary: Devuelve una asignación de turno
+      description: Devuelve una asignación de turno con un id específico
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador de la asignación de turno
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Asignación de turno encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssignedOutDto'
+        '404':
+          description: Asignación de turno no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    put:
+      tags:
+        - Asignaciones
+      summary: Modifica una assignación de turno con un id específico
+      description: Modifica los parámetros de una assignación de turno en especifico con un id único asignado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador de la asignación de turno
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '200':
+          description: Asignación de turno actualizada con éxito
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssignedInDto'
+        '400':
+          description: Petición inválida
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '404':
+          description: Asignación de turno no encontrado
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+    delete:
+      tags:
+        - Asignaciones
+      summary: Elimina un Turno con un id específico
+      description: Elimina un Turno en especifico con un id único asignado
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: Identificador de la asignación de turno
+          schema:
+            type: integer
+            format: int64
+      responses:
+        '204':
+          description: Asignación de turno eliminada correctamente
+        '404':
+          description: Asignación de turno no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Error interno del servidor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InternalServerError'
+
+
+components:
+  schemas:
+    User:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/UserInDto'
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identificador del Usuario
+        created:
+          type: string
+          format: 'date-time'
+          description: Fecha de la creación del usuario
+        updated:
+          type: string
+          format: 'date-time'
+          description: Fecha de la actualización del usuario
+      example:
+        id: 1
+        name: Néstor
+        email: Nestor@worklink.com
+        password: 1234
+        phone: 123456789
+        created: "2025-11-09"
+        updated: "2025-11-21"
+        hoursBalance: 12.5
+        active: true
+    UserInDto:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Nombre del usuario
+        email:
+          type: string
+          description: Correo electrónico del usuario
+        password:
+          type: string
+          description: Contraseña del usuario
+        phone:
+          type: string
+          description: Número de teléfono del usuario
+        hoursBalance:
+          type: number
+          format: float
+          description: Contador de horas pendientes, positivas o negativas del usuario
+        active:
+          type: boolean
+          description: Indicar si el usuario sigue activo en la empresa
+        rolId:
+          type: integer
+          format: int64
+          description: Identificador del rol al que pertenece el usuario
+      example:
+        name: Dante
+        email: Dante@worklink.com
+        password: 7777
+        phone: 666666666
+        hoursBalance: 2
+        active: true
+        rolId: 1
+    UserOutDto:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/UserInDto'
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identificador del usuario
+      example:
+        name: Dante
+        email: Dante@worklink.com
+        password: 7777
+        phone: 666666666
+        hoursBalance: 2
+        active: true
+        rolId: 1
+
+    Rol:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/RolInDto'
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identificador del Rol
+      example:
+        id: 2
+        name: Empleado
+        description: trabajador con el rol asignado de Empleado
+        created: "2025-11-09"
+        updated: "2025-11-21"
+        accessLevel: 1.0
+        active: true
+    RolInDto:
+      type: object
+      properties:
+        name:
+          type: string
+          description: Nombre del rol
+        description:
+          type: string
+          description: descripcion detallada del rol
+        created:
+          type: string
+          format: 'date-time'
+          description: Fecha de creación del rol
+        updated:
+          type: string
+          format: 'date-time'
+          description: Fecha de actualización de los parámetros del rol
+        accessLevel:
+          type: number
+          format: float
+          description: Nivel de acceso otorgado al rol
+        active:
+          type: boolean
+          description: Indicar si el rol sigue activo en la empresa
+      example:
+        name: Admin
+        description: trabajador con el rol asignado de Admin
+        created: "2025-10-19"
+        updated: "2025-12-24"
+        accessLevel: 5.0
+        active: true
+    RolOutDto:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/RolInDto'
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identificador del Rol
+      example:
+        id: 2
+        name: Empleado
+        description: trabajador con el rol asignado de Empleado
+        created: "2025-11-09"
+        updated: "2025-11-21"
+        accessLevel: 1.0
+        active: true
+
+    Turns:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/TurnInDto'
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identificador del turno
+      example:
+        id: 1
+        name: Mañana
+        description: Turno de Mañanas
+        workStart: "06:00:00"
+        workEnd: "14:00:00"
+        priceHour: 12.5
+        nights: false
+    TurnInDto:
+      type: object
+      properties:
+        name:
+          type: string
+          description: nombre del turno
+        description:
+          type: string
+          description: Turno de los realizados por la empresa
+        workStart:
+          type: string
+          format: time
+          description: Hora de comienzo del turno
+        workEnd:
+          type: string
+          format: time
+          description: Hora de final del turno
+        priceHour:
+          type: number
+          format: float
+          description: Precio por hora trabajada en el turno
+        nights:
+          type: boolean
+          description: si el turno tiene un plus de noche
+      example:
+        name: Tarde
+        description: Turno de Tardes
+        workStart: "14:00:00"
+        workEnd: "22:00:00"
+        priceHour: 12.5
+        nights: false
+    TurnOutDto:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/TurnInDto'
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identificador del turno
+      example:
+        id: 3
+        name: Noche
+        description: Turno de Noches
+        workStart: "22:00:00"
+        workEnd: "06:00:00"
+        priceHour: 14.5
+        nights: true
+
+    Application:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/ApplicationInDto'
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identificador de la solicitud
+      example:
+        id: 1
+        type: Vacaciones
+        status: Pendiente
+        created: "2025-12-01"
+        hoursRequested: 8
+        fromTime: "06:00:00"
+        toTime: "14:00:00"
+        resolved: "2025-12-05"
+        urgent: false
+        userId: 2
+        resolverId: 1
+    ApplicationInDto:
+      type: object
+      properties:
+        type:
+          type: string
+          description: Tipo de solicitud a realizar
+        status:
+          type: string
+          description: Tipo de estado de la solicitud a realizar
+        created:
+          type: string
+          format: 'date-time'
+          description: Fecha de craciñon de la solicitud
+        hoursRequested:
+          type: number
+          format: float
+          description: Número de horas solicitadas
+        fromTime:
+          type: string
+          format: time
+          description: Hora en la que comienza el permiso escogido
+        toTime:
+          type: string
+          format: time
+          description: Hora en la que finaliza el permiso escogido
+        resolved:
+          type: string
+          format: 'date-time'
+          description: Fecha en la que se resuelve la solicitud
+        urgent:
+          type: boolean
+          description: Indica si la solicitud es urgente
+        userId:
+          type: integer
+          format: int64
+          description: Identificador del usuario que realiza la solicitud
+        resolverId:
+          type: integer
+          format: int64
+          description: Identificador del usuario que resuelve la solicitud
+      example:
+        type: Embarazo
+        status: Aprobada
+        created: "2025-12-01"
+        hoursRequested: 8
+        fromTime: "06:00:00"
+        toTime: "14:00:00"
+        resolved: "2025-12-05"
+        urgent: true
+        userId: 2
+        resolverId: 1
+    ApplicationOutDto:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/Application'
+      example:
+        id: 1
+        type: Bolsa de Horas
+        status: Pendiente
+        created: "2025-12-01"
+        hoursRequested: 4
+        fromTime: "18:00:00"
+        toTime: "22:00:00"
+        resolved: "2025-12-05"
+        urgent: false
+        userId: 2
+        resolverId: 1
+
+    TurnAssigned:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/AssignedInDto'
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identificador del turno asignado
+      example:
+        id: 1
+        comments: Asignacion de Turno a Operario
+        date: "2025-05-30"
+        created: "2025-01-01"
+        turnCost: 12
+        confirmed: true
+        userId: 1
+        turnId: 3
+    AssignedInDto:
+      type: object
+      properties:
+        comments:
+          type: string
+          description: Comentario adicional relacionado con la asignación del turno (motivo, aclaraciones o notas internas)
+        date:
+          type: string
+          format: date
+          description: Fecha en la que se asignará dicho turno
+        created:
+          type: string
+          format: 'date-time'
+          description: Fecha de creación de la asignación del turno
+        turnCost:
+          type: number
+          format: float
+          description: precio por hora del turno
+        confirmed:
+          type: boolean
+          description: Indica si la asignación del turno ha sido confirmada
+        userId:
+          type: integer
+          format: int64
+          description: Identificador del usuario
+        turnId:
+          type: integer
+          format: int64
+          description: Identificador del turno
+      example:
+        comments: Asignacion de Turno a Operario
+        date: "2025-10-10"
+        created: "2025-12-01"
+        turnCost: 12
+        confirmed: true
+        userId: 1
+        turnId: 3
+    AssignedOutDto:
+      type: object
+      allOf:
+        - $ref: '#/components/schemas/AssignedInDto'
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: Identificador del turno asignado
+      example:
+        id: 1
+        comments: Asignacion de Turno a Operario
+        date: "2025-05-30"
+        created: "2025-01-01"
+        turnCost: 12
+        confirmed: true
+        userId: 1
+        turnId: 3
+
+    ErrorResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          format: int64
+          description: Código de estado
+        title:
+          type: string
+          description: Tipo de error
+        message:
+          type: string
+          description: Mensaje de error
+    InternalServerError:
+      allOf:
+        - $ref: '#/components/schemas/ErrorResponse'
+      example:
+        code: 500
+        title: internal-server-error
+        message: Internal Server Error
+    BadRequest:
+      allOf:
+        - $ref: '#/components/schemas/ErrorResponse'
+      example:
+        code: 400
+        title: bad-request
+        message: Validation error
+    Conflict:
+      allOf:
+        - $ref: '#/components/schemas/ErrorResponse'
+      example:
+        code: 409
+        title: conflict
+        message: Conflict
+
+

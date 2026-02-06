@@ -1,0 +1,5 @@
+{
+  "code": 500,
+  "title": "internal-server-error",
+  "message": "Internal Server Error"
+}

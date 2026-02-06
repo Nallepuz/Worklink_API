@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "PUT",
+    "urlPathPattern": "/assigned/\\d+",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(!@.userId)]" }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "assigned-put-400.json"
+  }
+}

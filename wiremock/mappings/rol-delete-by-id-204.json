@@ -1,0 +1,9 @@
+{
+  "request": {
+    "method": "DELETE",
+    "urlPathPattern": "/rol/\\d+"
+  },
+  "response": {
+    "status": 204
+  }
+}

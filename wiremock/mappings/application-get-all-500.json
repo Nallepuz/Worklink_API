@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "GET",
+    "urlPath": "/application",
+    "queryParameters": {
+      "forceError": { "equalTo": "500" }
+    }
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "application-get-all-500.json"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "PUT",
+    "urlPathPattern": "/rol/\\d+",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(!@.name)]" }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "rol-put-400.json"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "POST",
+    "urlPath": "/application",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(!@.type)]" }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "application-post-400.json"
+  }
+}

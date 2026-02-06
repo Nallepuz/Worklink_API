@@ -1,0 +1,16 @@
+{
+  "request": {
+    "method": "PUT",
+    "urlPathPattern": "/users/\\d+",
+    "bodyPatterns": [
+      { "matchesJsonPath": "$[?(!@.email)]" }
+    ]
+  },
+  "response": {
+    "status": 400,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "bodyFileName": "users-put-400.json"
+  }
+}

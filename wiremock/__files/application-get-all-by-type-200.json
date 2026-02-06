@@ -1,0 +1,15 @@
+[
+  {
+    "id": 1,
+    "type": "Bolsa de Horas",
+    "status": "Pendiente",
+    "created": "2025-12-01",
+    "hoursRequested": 4,
+    "fromTime": "18:00:00",
+    "toTime": "22:00:00",
+    "resolved": "2025-12-05",
+    "urgent": false,
+    "userId": 2,
+    "resolverId": 1
+  }
+]

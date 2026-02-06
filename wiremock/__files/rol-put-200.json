@@ -1,0 +1,8 @@
+{
+  "name": "Admin",
+  "description": "trabajador con el rol asignado de Admin",
+  "created": "2025-10-19",
+  "updated": "2025-12-24",
+  "accessLevel": 5,
+  "active": true
+}

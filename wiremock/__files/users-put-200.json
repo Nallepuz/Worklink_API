@@ -1,0 +1,9 @@
+{
+  "name": "Dante",
+  "email": "Dante@worklink.com",
+  "password": 7777,
+  "phone": 666666666,
+  "hoursBalance": 2,
+  "active": true,
+  "rolId": 1
+}
